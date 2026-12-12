@@ -1,7 +1,7 @@
 /* 櫻花小鎮物語 Sakura Town Story — service worker
    離線快取基本殼：導航 network-first（有網攞最新版，離線用快取），
    靜態檔案 cache-first。改版時 bump VERSION 就會清走舊快取。 */
-const VERSION = "v1";
+const VERSION = "v2";
 const CACHE_NAME = `sakura-town-story-${VERSION}`;
 
 const PRECACHE_URLS = [

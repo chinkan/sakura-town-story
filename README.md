@@ -15,6 +15,26 @@ A pastel, healing, low-text leisure city-building game. Build roads, zone land, 
 - 最多五個地圖存檔，存喺你自己瀏覽器 `localStorage`，唔使登入
 - 手機同桌面都玩得；輕撳查看、拖動移地圖、雙指縮放
 - 巴士站同道路分開拆；飛機會穿梭小鎮起飛降落
+- 路面電車 Lv.3 解鎖（見下）
+
+## 路面電車 Tram
+
+城市升到 **Lv.3** 解鎖路面電車，可以喺交通工具度鋪電車軌、起電車站、開電車線，同巴士線一樣揀站序、名稱、顏色同班次，電車會真係沿軌行駛。
+
+同巴士對比：
+
+| | 巴士 | 路面電車 |
+|---|---|---|
+| 解鎖 | 一開始就有 | 城市 Lv.3 |
+| 載客量 | 基準 | 約巴士 **2.1 倍** |
+| 車費收入 | 基準 | 約巴士 **2.3 倍** |
+| 環境 | 有污染 | **環保**，唔污染 |
+| 能源 | 唔使電 | **要用電**，記得預留電力（風車／太陽能／發電廠） |
+| 班次互動 | — | 同線電車載客多，巴士班次會相應減少，最多減 **35%**（有下限，巴士唔會完全停駛） |
+
+簡單講：巴士平、靈活、唔使電；路面電車載得多、賺得多、環保，但要鋪軌同供電。人口多、客流大嘅主幹道用電車，支線繼續用巴士，兩者可以並存。
+
+Trams unlock at city **Lv.3**: lay tracks, build tram stops and run tram routes like bus routes. Compared with buses, a tram carries about **2.1×** the passengers and earns about **2.3×** the fare income, is **pollution-free** but **uses electricity**; heavy tram service reduces bus frequency on the same corridor by up to **35%** (with a floor, so buses never stop entirely).
 
 ## 本地玩 Run locally
 
@@ -55,7 +75,7 @@ Saves live only in the player's browser and are never sent to a server. Clearing
 
 ## GitHub
 
-https://github.com/chinkan/sakura-town-story （repo 待開／即將公開）
+https://github.com/chinkan/sakura-town-story
 
 正式網站：https://sakura-town-story-chinkans-projects.vercel.app/
 
