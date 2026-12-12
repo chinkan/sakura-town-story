@@ -62,6 +62,14 @@ Saves live only in the player's browser and are never sent to a server. Clearing
 - 城市 Lv.1–12 目標前期易上手、後期明顯拉遠：Lv.9 要 4,000 人＋滿意度 80%、Lv.10 要 6,000 人＋83%、Lv.11 要 8,500 人＋86%、Lv.12 要 12,000 人＋89%；城市等級越高，新建築同建築升級速度越慢（每級約 −3%），同休閑／標準／挑戰／極限疊加。已升嘅等級唔會跌返。
 - 路線車輛按班次同路線長度計：正常班次一條約 30 格來回線同時約 2 架巴士（長線最多 3 架），疏 1–2 架、密最多 5 架；循環線同樣有上限，手機慳電再減半。
 
+## 貨物同工廠
+
+- 商店缺貨時，路邊、水電夠嘅工廠空地會優先而且明顯加快起廠（缺得越勁越快，每日有上限，唔會成區一齊開工爆倉）；貨物夠就唔急起新廠。
+- 劃多啲工廠區唔會再壓低工廠需求到起唔到廠；一間工廠約供應兩間同星商店。
+- 撳工廠空地會一眼講明差啲乜：冇路、電唔夠、水唔夠、貨物夠唔使急，定係缺貨優先起緊；顧問都會講明。
+
+When shops run out of goods, eligible factory plots (road beside them, power and water holding) build first and noticeably faster, scaled to the shortage with a daily cap so the town does not overshoot into surplus. Tapping an empty factory plot says exactly what is missing.
+
 ## PWA／SEO 配套
 
 除咗單一 `index.html`，repo 仲有以下靜態配套檔案，部署時一齊放上 hosting 根目錄即可，無 build step：
