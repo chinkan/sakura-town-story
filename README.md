@@ -1,0 +1,70 @@
+# 櫻花小鎮物語 Sakura Town Story
+
+一隻粉彩治癒、可愛低文字嘅休閑城市建造遊戲。起路、劃區，城市就會慢慢長大。
+
+A pastel, healing, low-text leisure city-building game. Build roads, zone land, and watch your town grow.
+
+## 點玩 How to play
+
+1. 揀工具 — 基礎／交通／特別／地標／自然
+2. 撳地圖放預覽，拖住搬位
+3. 確認先起，唔啱位會變紅講明原因
+4. 顧好交通、環境同社區服務，建築會慢慢自動升級
+5. 人口＋滿意度同時達標，城市升 Lv.1–12，逐級解鎖建築同名勝（雪梨歌劇院、巴黎鐵塔、自由女神像、泰姬陵、金字塔、櫻花城堡）
+
+- 最多五個地圖存檔，存喺你自己瀏覽器 `localStorage`，唔使登入
+- 手機同桌面都玩得；輕撳查看、拖動移地圖、雙指縮放
+- 巴士站同道路分開拆；飛機會穿梭小鎮起飛降落
+
+## 本地玩 Run locally
+
+直接開 `index.html`，或者：
+
+```bash
+python3 -m http.server 8000
+# 開 http://localhost:8000
+```
+
+## 部署 Deploy
+
+成個遊戲係單一 `index.html`，無 build step。放上任何靜態 hosting（例如 Vercel）即可：import 呢個 repo，framework preset 揀 Other，output 就係根目錄。
+
+The whole game is a single `index.html` with no build step. Deploy it to any static host (e.g. Vercel): import this repo, choose the "Other" framework preset, and serve the root directory.
+
+## 存檔 Saves
+
+存檔只存喺玩家自己瀏覽器，唔會傳去任何伺服器。清瀏覽器資料會清埋存檔。
+
+Saves live only in the player's browser and are never sent to a server. Clearing browser data clears saves.
+
+## 難度曲線同交通車輛
+
+- 城市 Lv.1–12 目標前期易上手、後期明顯拉遠：Lv.9 要 4,000 人＋滿意度 80%、Lv.10 要 6,000 人＋83%、Lv.11 要 8,500 人＋86%、Lv.12 要 12,000 人＋89%；城市等級越高，新建築同建築升級速度越慢（每級約 −3%），同休閑／標準／挑戰／極限疊加。已升嘅等級唔會跌返。
+- 路線車輛按班次同路線長度計：正常班次一條約 30 格來回線同時約 2 架巴士（長線最多 3 架），疏 1–2 架、密最多 5 架；循環線同樣有上限，手機慳電再減半。
+
+## PWA／SEO 配套
+
+除咗單一 `index.html`，repo 仲有以下靜態配套檔案，部署時一齊放上 hosting 根目錄即可，無 build step：
+
+- `manifest.webmanifest` — PWA manifest（名「櫻花小鎮物語 Sakura Town Story」、short_name「櫻花小鎮」、zh-HK、standalone、粉彩 theme/background 色），玩家可將遊戲加到主畫面。
+- `sw.js` — service worker，離線快取遊戲殼（`/`、`index.html`、manifest、icons、og-image）；導航 network-first、靜態檔案 cache-first，改版 bump 版本號清舊快取。
+- `icons/` — 櫻花小鎮粉彩圖示：`icon-192.png`、`icon-512.png`、`maskable-512.png`（留安全邊距）、`apple-touch-icon.png`（180×180）。
+- `og-image.png` — 1200×630 Open Graph／社交分享圖。
+- `robots.txt`、`sitemap.xml` — 搜尋引擎索引（sitemap 指向正式網站 https://sakura-town-story-chinkans-projects.vercel.app/ ）。
+- `llms.txt` — 畀 AI／LLM 讀嘅遊戲簡介、玩法同常見問題（GEO／AEO）。
+
+## GitHub
+
+https://github.com/chinkan/sakura-town-story （repo 待開／即將公開）
+
+正式網站：https://sakura-town-story-chinkans-projects.vercel.app/
+
+## License
+
+Apache License 2.0 — 詳見 [LICENSE](LICENSE)。
+
+Licensed under the Apache License, Version 2.0. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0
+
+---
+
+Idea by chinkan.ai (https://github.com/chinkan) · Implemented by Muse

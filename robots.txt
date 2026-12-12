@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sakura-town-story-chinkans-projects.vercel.app/sitemap.xml
