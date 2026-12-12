@@ -1,13 +1,18 @@
-/* 櫻花小鎮物語 Sakura Town Story — service worker
-   離線快取基本殼：導航 network-first（有網攞最新版，離線用快取），
-   靜態檔案 cache-first。改版時 bump VERSION 就會清走舊快取。 */
-const VERSION = "v4";
-const CACHE_NAME = `sakura-town-story-${VERSION}`;
+/* 櫻花小鎮物語 Sakura Town Story — service worker (v1.1.0).
+   Keep CACHE_VERSION in step with VERSION in the game bundle and
+   version.json / CHANGELOG.md on every release: a new cache name is
+   what makes the browser treat this as an update. The page registers
+   this file, asks a waiting worker to SKIP_WAITING, and reloads once
+   when control changes. Town saves live in localStorage and are
+   never touched here. */
+var CACHE_VERSION = "1.1.0"; // v1.1.0
+var CACHE = "sakura-town-story-v" + CACHE_VERSION;
 
-const PRECACHE_URLS = [
+var PRECACHE_URLS = [
   "/",
   "/index.html",
   "/manifest.webmanifest",
+  "/version.json",
   "/icons/icon-192.png",
   "/icons/icon-512.png",
   "/icons/maskable-512.png",
@@ -15,66 +20,94 @@ const PRECACHE_URLS = [
   "/og-image.png",
 ];
 
-self.addEventListener("install", (event) => {
+self.addEventListener("install", function (event) {
   event.waitUntil(
-    caches
-      .open(CACHE_NAME)
-      .then((cache) => cache.addAll(PRECACHE_URLS))
-      .then(() => self.skipWaiting())
+    caches.open(CACHE).then(function (cache) {
+      /* Best-effort precache: bypass the HTTP cache so an update really
+         fetches the new files, and ignore anything that 404s in this
+         deployment layout instead of failing the whole install. */
+      return Promise.all(
+        PRECACHE_URLS.map(function (url) {
+          return cache
+            .add(new Request(url, { cache: "reload" }))
+            .catch(function () { return undefined; });
+        })
+      );
+    })
   );
 });
 
-self.addEventListener("activate", (event) => {
+/* The page sends this when a newer worker is waiting, so the update
+   applies immediately instead of on some later visit. */
+self.addEventListener("message", function (event) {
+  if (event.data && event.data.type === "SKIP_WAITING") self.skipWaiting();
+});
+
+self.addEventListener("activate", function (event) {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) =>
-        Promise.all(
+      .then(function (keys) {
+        return Promise.all(
           keys
-            .filter((key) => key !== CACHE_NAME)
-            .map((key) => caches.delete(key))
-        )
-      )
-      .then(() => self.clients.claim())
+            .filter(function (key) { return key !== CACHE; })
+            .map(function (key) { return caches.delete(key); })
+        );
+      })
+      .then(function () { return self.clients.claim(); })
   );
 });
 
-self.addEventListener("fetch", (event) => {
-  const { request } = event;
+self.addEventListener("fetch", function (event) {
+  var request = event.request;
   if (request.method !== "GET") return;
-
-  const url = new URL(request.url);
+  var url;
+  try {
+    url = new URL(request.url);
+  } catch (e) {
+    return;
+  }
   if (url.origin !== self.location.origin) return;
 
-  // 導航（開頁／重新整理）：network-first，離線就用快取嘅 index.html
   if (request.mode === "navigate") {
+    /* Page loads: network first so a fresh deploy is picked up at once,
+       cached copy only when offline (the old version keeps playing). */
     event.respondWith(
       fetch(request)
-        .then((response) => {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put("/index.html", copy));
+        .then(function (response) {
+          var copy = response.clone();
+          caches.open(CACHE).then(function (cache) {
+            cache.put("/index.html", copy).catch(function () {});
+          });
           return response;
         })
-        .catch(() =>
-          caches
-            .match("/index.html")
-            .then((cached) => cached || caches.match("/"))
-        )
+        .catch(function () {
+          return caches
+            .match("/index.html", { ignoreSearch: true })
+            .then(function (cached) { return cached || caches.match("/"); });
+        })
     );
     return;
   }
 
-  // 靜態檔案（icons、manifest、og-image 等）：cache-first，miss 先去網絡並存入快取
+  /* Static files (icons, manifest, og-image, ...): serve the cached
+     copy instantly, refresh it in the background. After an update the
+     versioned cache was precached with cache:"reload", so this never
+     pins a stale build. */
   event.respondWith(
-    caches.match(request).then((cached) => {
-      if (cached) return cached;
-      return fetch(request).then((response) => {
-        if (response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-        }
-        return response;
-      });
+    caches.match(request, { ignoreSearch: true }).then(function (cached) {
+      var network = fetch(request)
+        .then(function (response) {
+          if (response && response.ok) {
+            var copy = response.clone();
+            caches.open(CACHE).then(function (cache) {
+              cache.put(request, copy).catch(function () {});
+            });
+          }
+          return response;
+        })
+        .catch(function () { return cached; });
+      return cached || network;
     })
   );
 });

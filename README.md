@@ -1,5 +1,19 @@
 # 櫻花小鎮物語 Sakura Town Story
 
+版本 v1.1.0（標題畫面注腳同小鎮狀況面板都有顯示）
+
+## v1.1.0 更新內容
+
+- 🏠 起始小鎮：新地圖只預起短十字路＋一間屋，慢慢起；起始金幣 2,000
+- 🎲 隨機地圖：有種子＋預覽，啱心水先開始，入種子重現同一幅地圖
+- 🚋 路面電車：Lv.3 解鎖，載客多・環保・用電多
+- 🏭 工廠貨物修正：商店缺貨，路邊工廠會優先起
+- 📱 修好 iPhone 頂部重疊（safe-area），唔再俾狀態列遮住
+
+另外 PWA 會自動更新（新版部署後開啟自動換快取並 reload 一次）、
+更新後彈一次更新內容、離線仍可玩，存檔不受影響。詳見
+[CHANGELOG.md](CHANGELOG.md) 同 `version.json`。
+
 一隻粉彩治癒、可愛低文字嘅休閑城市建造遊戲。起路、劃區，城市就會慢慢長大。
 
 A pastel, healing, low-text leisure city-building game. Build roads, zone land, and watch your town grow.
@@ -20,9 +34,9 @@ A pastel, healing, low-text leisure city-building game. Build roads, zone land, 
 
 ## 隨機地圖 Random maps & seeds
 
-開新地圖會隨機生成海、河、山、林同起始村：先睇預覽，唔啱心水可以再隨機，揀到鍾意先開始。每幅地圖都有一個種子（seed），入返同一個種子就會重現同一幅地圖，方便分享畀朋友玩同一幅。
+開新地圖會隨機生成海、河、山、林，起始只有一個短十字路口同一間屋（起始金幣 2,000，夠起風車、水塔再劃區）：先睇預覽，唔啱心水可以再隨機，揀到鍾意先開始。每幅地圖都有一個種子（seed），入返同一個種子就會重現同一幅地圖，方便分享畀朋友玩同一幅。
 
-New maps are randomly generated (sea, rivers, mountains, forest and a starter village) with a seed preview: re-roll until you like the layout, then start. Enter the same seed to reproduce the exact same map.
+New maps are randomly generated (sea, rivers, mountains and forest) and start with only a short crossroads and one house (2,000 starting coins) with a seed preview: re-roll until you like the layout, then start. Enter the same seed to reproduce the exact same map.
 
 ## 路面電車 Tram
 
@@ -82,7 +96,7 @@ When shops run out of goods, eligible factory plots (road beside them, power and
 除咗單一 `index.html`，repo 仲有以下靜態配套檔案，部署時一齊放上 hosting 根目錄即可，無 build step：
 
 - `manifest.webmanifest` — PWA manifest（名「櫻花小鎮物語 Sakura Town Story」、short_name「櫻花小鎮」、zh-HK、standalone、粉彩 theme/background 色），玩家可將遊戲加到主畫面。
-- `sw.js` — service worker，離線快取遊戲殼（`/`、`index.html`、manifest、icons、og-image）；導航 network-first、靜態檔案 cache-first，改版 bump 版本號清舊快取。
+- `sw.js` — service worker（版本同遊戲 `VERSION` 一致，而家 v1.1.0），離線快取遊戲殼（`/`、`index.html`、manifest、icons、og-image）；導航 network-first、靜態檔案 cache-first。新版部署後 PWA 開啟會偵測新 service worker、自動更新快取並 reload 一次（有防重複 reload），唔使清 cache，存檔（localStorage）唔受影響；更新後彈一次更新內容，離線仍可玩舊版。
 - `icons/` — 櫻花小鎮粉彩圖示：`icon-192.png`、`icon-512.png`、`maskable-512.png`（留安全邊距）、`apple-touch-icon.png`（180×180）。
 - `og-image.png` — 1200×630 Open Graph／社交分享圖。
 - `robots.txt`、`sitemap.xml` — 搜尋引擎索引（sitemap 指向正式網站 https://sakura-town-story-chinkans-projects.vercel.app/ ）。
