@@ -12,10 +12,17 @@ A pastel, healing, low-text leisure city-building game. Build roads, zone land, 
 4. 顧好交通、環境同社區服務，建築會慢慢自動升級
 5. 人口＋滿意度同時達標，城市升 Lv.1–12，逐級解鎖建築同名勝（雪梨歌劇院、巴黎鐵塔、自由女神像、泰姬陵、金字塔、櫻花城堡）
 
+- 開新地圖有隨機地圖種子預覽：隨機到心水先開始，入種子重現同一幅
 - 最多五個地圖存檔，存喺你自己瀏覽器 `localStorage`，唔使登入
 - 手機同桌面都玩得；輕撳查看、拖動移地圖、雙指縮放
 - 巴士站同道路分開拆；飛機會穿梭小鎮起飛降落
 - 路面電車 Lv.3 解鎖（見下）
+
+## 隨機地圖 Random maps & seeds
+
+開新地圖會隨機生成海、河、山、林同起始村：先睇預覽，唔啱心水可以再隨機，揀到鍾意先開始。每幅地圖都有一個種子（seed），入返同一個種子就會重現同一幅地圖，方便分享畀朋友玩同一幅。
+
+New maps are randomly generated (sea, rivers, mountains, forest and a starter village) with a seed preview: re-roll until you like the layout, then start. Enter the same seed to reproduce the exact same map.
 
 ## 路面電車 Tram
 
