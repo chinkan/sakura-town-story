@@ -5,7 +5,7 @@
    this file, asks a waiting worker to SKIP_WAITING, and reloads once
    when control changes. Town saves live in localStorage and are
    never touched here. */
-var CACHE_VERSION = "1.4.0"; // v1.4.0
+var CACHE_VERSION = "1.4.1"; // v1.4.0
 var CACHE = "sakura-town-story-v" + CACHE_VERSION;
 
 var PRECACHE_URLS = [
