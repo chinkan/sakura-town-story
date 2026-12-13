@@ -1,6 +1,13 @@
 # 櫻花小鎮物語 Sakura Town Story
 
-版本 v1.1.0（標題畫面注腳同小鎮狀況面板都有顯示）
+版本 v1.2.0（標題畫面注腳同小鎮狀況面板都有顯示）
+
+## v1.2.0 更新內容
+
+- 🔄 迴旋處（Lv.2，120 金）：放路口，車繞圈讓路
+- 🚦 紅綠燈（Lv.2，90 金）：紅黃綠循環，車同行人輪流過，用少量電
+- 🚶 斑馬線 25 金行人優先、減速帶 20 金車慢駛
+- 📈 路口暢順＋行人安全真實影響發展、滿意度同客量
 
 ## v1.1.0 更新內容
 
@@ -96,7 +103,7 @@ When shops run out of goods, eligible factory plots (road beside them, power and
 除咗單一 `index.html`，repo 仲有以下靜態配套檔案，部署時一齊放上 hosting 根目錄即可，無 build step：
 
 - `manifest.webmanifest` — PWA manifest（名「櫻花小鎮物語 Sakura Town Story」、short_name「櫻花小鎮」、zh-HK、standalone、粉彩 theme/background 色），玩家可將遊戲加到主畫面。
-- `sw.js` — service worker（版本同遊戲 `VERSION` 一致，而家 v1.1.0），離線快取遊戲殼（`/`、`index.html`、manifest、icons、og-image）；導航 network-first、靜態檔案 cache-first。新版部署後 PWA 開啟會偵測新 service worker、自動更新快取並 reload 一次（有防重複 reload），唔使清 cache，存檔（localStorage）唔受影響；更新後彈一次更新內容，離線仍可玩舊版。
+- `sw.js` — service worker（版本同遊戲 `VERSION` 一致，而家 v1.2.0），離線快取遊戲殼（`/`、`index.html`、manifest、icons、og-image）；導航 network-first、靜態檔案 cache-first。新版部署後 PWA 開啟會偵測新 service worker、自動更新快取並 reload 一次（有防重複 reload），唔使清 cache，存檔（localStorage）唔受影響；更新後彈一次更新內容，離線仍可玩舊版。
 - `icons/` — 櫻花小鎮粉彩圖示：`icon-192.png`、`icon-512.png`、`maskable-512.png`（留安全邊距）、`apple-touch-icon.png`（180×180）。
 - `og-image.png` — 1200×630 Open Graph／社交分享圖。
 - `robots.txt`、`sitemap.xml` — 搜尋引擎索引（sitemap 指向正式網站 https://sakura-town-story-chinkans-projects.vercel.app/ ）。
