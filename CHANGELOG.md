@@ -1,5 +1,11 @@
 # 更新紀錄 Changelog
 
+## v1.4.2（2026-12-14）
+
+- 📱 修好 iPhone 頂部重疊：HUD、顧問、市民 Threads 入口、小地圖、標題、新地圖同彈窗用 safe-area-inset-top + 12px，避開狀態列同 Dynamic Island／瀏海；桌面無大空白
+- 🧩 手機 HUD 一行 nowrap 顯示數字、Lv、警告同狀況掣，次要按鈕收入展開 HUD；展開 HUD 時收起縮放欄
+- ⬇️ 底部 safe-area 只計一次，工具欄貼底，唔再有大黑位；玩法同存檔不變
+
 ## v1.4.1（2026-12-14）
 
 - 🌸 介面間距整理（better-ui／better-layout）：4/8/12/16/24 間距尺，浮動面板離邊 12px、底部面板內距 16px、組內 8px 組間 16px
