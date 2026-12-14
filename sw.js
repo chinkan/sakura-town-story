@@ -1,11 +1,11 @@
-/* 櫻花小鎮物語 Sakura Town Story — service worker (v1.4.3).
+/* 櫻花小鎮物語 Sakura Town Story — service worker (v1.5.0).
    Keep CACHE_VERSION in step with VERSION in the game bundle and
    version.json / CHANGELOG.md on every release: a new cache name is
    what makes the browser treat this as an update. The page registers
    this file, asks a waiting worker to SKIP_WAITING, and reloads once
    when control changes. Town saves live in localStorage and are
    never touched here. */
-var CACHE_VERSION = "1.4.3";
+var CACHE_VERSION = "1.5.0";
 var CACHE = "sakura-town-story-v" + CACHE_VERSION;
 
 var PRECACHE_URLS = [
